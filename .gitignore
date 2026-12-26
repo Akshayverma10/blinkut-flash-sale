@@ -1,0 +1,32 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+Frontend/node_modules/
+
+# Build files
+dist/
+build/
+Frontend/dist/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local runtime data
+notifications.json
+outbox.json
+processed-events.json
+stock-read-model.json
