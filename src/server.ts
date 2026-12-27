@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 
 import express from "express";
@@ -70,6 +69,7 @@ app.use((req, res, next) => {
 const flashSaleLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 1000,
+  skip: (req) => req.path === "/health",
   message: {
     error: "Too many requests. Please try again later."
   },
@@ -182,25 +182,18 @@ const PORT = Number(process.env.PORT || 3000);
 
 async function startServer() {
   try {
-    // 1. Connect to PostgreSQL
     await testDatabase();
 
-    // 2. Create required database tables and indexes
     await initializeDatabaseSchema();
 
-    // 3. Connect Redis
     await connectRedis();
 
-    // 4. Connect RabbitMQ
     await connectRabbitMQ();
 
-    // 5. Retry pending outbox events
     await retryPendingEvents();
 
-    // 6. Start event consumer
     await startEventConsumer();
 
-    // 7. Start backend server
     app.listen(PORT, () => {
       console.log(`Blinkut Backend running on port ${PORT}`);
     });
