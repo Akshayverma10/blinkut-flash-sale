@@ -1,15 +1,26 @@
+
 {
   "name": "blinkut-flash-sale",
   "version": "1.0.0",
-  "description": "",
+  "description": "High-concurrency flash sale backend with atomic inventory reservations and payment processing",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test:checkout": "node test-checkout-idempotency.cjs",
+    "test:payment-success": "node test-payment-success.cjs",
+    "test:payment-failure": "node test-payment-failure.cjs",
+    "test:webhook": "node test-webhook.cjs"
   },
-  "keywords": [],
+  "keywords": [
+    "flash-sale",
+    "inventory",
+    "checkout",
+    "payment",
+    "nodejs",
+    "typescript"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
