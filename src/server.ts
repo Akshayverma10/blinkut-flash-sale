@@ -29,6 +29,7 @@ import { getStockReadModel } from "./readmodel/readmodel";
 import { getNotifications } from "./notifications/notificationService";
 
 import { testDatabase } from "./database/postprogress";
+import { initializeDatabaseSchema } from "./database/schema";
 import { connectRedis } from "./database/redis";
 
 import {
@@ -181,12 +182,25 @@ const PORT = Number(process.env.PORT || 3000);
 
 async function startServer() {
   try {
+    // 1. Connect to PostgreSQL
     await testDatabase();
+
+    // 2. Create required database tables and indexes
+    await initializeDatabaseSchema();
+
+    // 3. Connect Redis
     await connectRedis();
+
+    // 4. Connect RabbitMQ
     await connectRabbitMQ();
+
+    // 5. Retry pending outbox events
     await retryPendingEvents();
+
+    // 6. Start event consumer
     await startEventConsumer();
 
+    // 7. Start backend server
     app.listen(PORT, () => {
       console.log(`Blinkut Backend running on port ${PORT}`);
     });
