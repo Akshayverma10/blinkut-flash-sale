@@ -8,7 +8,6 @@ const router = Router();
 router.get("/stores/:storeId/products", async (req, res) => {
   try {
     const { storeId } = req.params;
-
     const cacheKey = `catalog:${storeId}:products`;
 
     const cached = await redisClient.get(cacheKey);
@@ -18,23 +17,25 @@ router.get("/stores/:storeId/products", async (req, res) => {
     }
 
     const result = await pool.query(
-      `SELECT store_id, product_id, stock
-       FROM inventory
-       WHERE store_id = $1`,
+      `SELECT
+         store_id,
+         id AS product_id,
+         name,
+         price,
+         stock
+       FROM products
+       WHERE store_id = $1
+       ORDER BY id`,
       [storeId]
     );
 
     const products = result.rows;
 
-    await redisClient.set(
-      cacheKey,
-      JSON.stringify(products),
-      {
-        EX: 5,
-      }
-    );
+    await redisClient.set(cacheKey, JSON.stringify(products), {
+      EX: 5,
+    });
 
-    return res.json(products);
+    return res.status(200).json(products);
   } catch (error) {
     console.error("Catalog error:", error);
 
