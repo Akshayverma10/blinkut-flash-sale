@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:3000";
+const API = "https://blinkut-flash-sale-s83w.onrender.com";
 
 const icons = {
   P001: "📱",
@@ -26,7 +26,6 @@ function App() {
   const [reservation, setReservation] = useState(null);
   const [order, setOrder] = useState(null);
 
-  // Manual order tracking
   const [trackingOrderId, setTrackingOrderId] = useState("");
   const [trackingOrder, setTrackingOrder] = useState(null);
   const [trackingLoading, setTrackingLoading] = useState(false);
@@ -68,7 +67,9 @@ function App() {
         });
 
         if (data.status === "ADMITTED") {
-          setMessage("You're admitted to the flash sale! You can now reserve a product.");
+          setMessage(
+            "You're admitted to the flash sale! You can now reserve a product."
+          );
         }
 
         fetchQueueStats();
@@ -92,14 +93,18 @@ function App() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(`${API}/api/catalog/stores/S001/products`);
+      const response = await fetch(
+        `${API}/api/catalog/stores/S001/products`
+      );
 
       if (!response.ok) throw new Error("Could not load products");
 
       const data = await response.json();
       setProducts(data.products || []);
     } catch {
-      setError("Backend connection failed. Make sure Blinkut server is running on port 3000.");
+      setError(
+        "Backend connection failed. Please refresh and try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -147,7 +152,10 @@ function App() {
       setReservation(null);
       setOrder(null);
 
-      setMessage("Flash sale queue successfully reset! Ready for a fresh demo.");
+      setMessage(
+        "Flash sale queue successfully reset! Ready for a fresh demo."
+      );
+
       await fetchQueueStats();
     } catch {
       setMessage("Could not connect to queue reset API.");
@@ -213,7 +221,9 @@ function App() {
         const joinData = await joinResponse.json();
 
         if (!joinResponse.ok) {
-          setMessage(joinData.message || joinData.error || "Could not join flash sale.");
+          setMessage(
+            joinData.message || joinData.error || "Could not join flash sale."
+          );
           return;
         }
 
@@ -247,7 +257,9 @@ function App() {
       const reserveData = await reserveResponse.json();
 
       if (!reserveResponse.ok) {
-        setMessage(reserveData.message || reserveData.error || "Reservation failed.");
+        setMessage(
+          reserveData.message || reserveData.error || "Reservation failed."
+        );
         return;
       }
 
@@ -280,7 +292,11 @@ function App() {
 
       setOrder(checkoutData);
       setTrackingOrderId(checkoutData.id || checkoutData.order_id || "");
-      setMessage("Reservation successful! Your checkout order has been created.");
+
+      setMessage(
+        "Reservation successful! Your checkout order has been created."
+      );
+
       await fetchQueueStats();
     } catch (error) {
       console.error("Checkout / reservation error:", error);
@@ -290,7 +306,6 @@ function App() {
     }
   }
 
-  // Manual order ID tracking: fetches real order status from backend
   async function trackOrder() {
     const orderId = trackingOrderId.trim();
 
@@ -319,7 +334,6 @@ function App() {
 
       setTrackingOrder(data);
 
-      // Also update checkout order if it is the same order
       if ((order?.id || order?.order_id) === orderId) {
         setOrder((currentOrder) => ({
           ...currentOrder,
@@ -328,7 +342,9 @@ function App() {
         }));
       }
     } catch {
-      setTrackingError("Could not connect to order tracking API. Check backend server.");
+      setTrackingError(
+        "Could not connect to order tracking API. Check backend server."
+      );
     } finally {
       setTrackingLoading(false);
     }
@@ -634,7 +650,6 @@ function App() {
           </div>
         )}
 
-        {/* Manual Order Tracking */}
         <section className="queue-section" id="tracking" style={{ marginTop: "35px" }}>
           <div className="queue-copy">
             <div className="eyebrow">ORDER MANAGEMENT</div>
