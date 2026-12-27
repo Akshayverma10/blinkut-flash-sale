@@ -12,6 +12,7 @@ import paymentRouter from "./payment/payment";
 import flashsaleRouter from "./flashsale/flashsaleRoutes";
 
 import evalRouter from "./routes/eval";
+import cartRouter from "./routes/cart";
 import productRouter from "./routes/product";
 import ordersRouter from "./routes/orders";
 import apiCheckoutRouter from "./routes/checkout";
@@ -160,12 +161,14 @@ app.use(
 // Existing service routes
 app.use("/api/catalog", catalogRouter);
 app.use("/api/inventory", inventoryRouter);
-// app.use("/api/payments", paymentRouter);
 app.use("/api/flashsale", flashsaleRouter);
 
 // Evaluation and catalog APIs
 app.use("/api/eval", evalRouter);
 app.use("/api", productRouter);
+
+// Competition cart reservation API
+app.use("/api/cart", cartRouter);
 
 // Competition checkout and order APIs
 app.use("/api/checkout", apiCheckoutRouter);
