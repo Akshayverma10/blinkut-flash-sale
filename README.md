@@ -1,92 +1,80 @@
-# Blinkut — Flash Sale Backend System
+# Blinkut Flash Sale 🚀
 
-A scalable flash sale backend designed to handle high-demand product sales through virtual queue management, controlled customer admission, inventory reservation, and event-driven processing.
+## High-Concurrency Flash Sale and Inventory Management System
 
-Blinkut demonstrates practical backend engineering concepts including concurrency control, distributed systems, transactional inventory management, asynchronous messaging, and system monitoring.
+Blinkut is a flash-sale commerce prototype designed to handle sudden traffic spikes, protect inventory from overselling, and maintain reliable checkout and payment processing.
 
-## Overview
+The system uses queue-based traffic admission, atomic inventory reservations, idempotent checkout, payment webhook handling, and asynchronous event processing.
 
-Flash sales create sudden traffic spikes and intense competition for limited inventory. Blinkut addresses these challenges by introducing a virtual waiting queue, controlled admission, and time-bound stock reservations to prevent uncontrolled inventory access.
+## Problem Statement
 
-The project includes a backend API, supporting infrastructure, and a React-based frontend to demonstrate the flash sale workflow.
+Traditional flash-sale systems can experience:
+
+- Sudden traffic spikes and server overload
+- Overselling due to concurrent stock requests
+- Duplicate orders caused by repeated checkout requests
+- Inventory inconsistencies during payment failures
+- Slow responses under heavy load
+- Poor user experience when products sell out quickly
+
+Blinkut addresses these challenges through controlled admission, inventory protection, and transactional order processing.
 
 ## Key Features
 
-- **Virtual Queue Management** — Redis-based customer queue with controlled admission.
-- **Admission Control** — Limits the number of active flash sale customers.
-- **Inventory Reservation** — Transactional stock reservation to prevent overselling.
-- **Reservation Expiry** — Automatically releases reserved stock when the reservation expires.
-- **Event-Driven Architecture** — RabbitMQ-based asynchronous event processing.
-- **Database Persistence** — PostgreSQL for inventory, reservations, and application data.
-- **Checkout Workflow** — Checkout and mock payment processing.
-- **Notifications** — Event-driven notification handling.
-- **Read Model** — Separate product availability read model.
-- **Monitoring & Alerts** — API metrics and system alert endpoints.
-- **Frontend Dashboard** — React interface for interacting with the flash sale.
-- **Load Testing** — Performance testing with k6.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Node.js | Backend runtime |
-| TypeScript | Type-safe backend development |
-| Express.js | REST API framework |
-| PostgreSQL | Persistent data storage |
-| Redis | Queue management and fast state operations |
-| RabbitMQ | Asynchronous messaging |
-| React | Frontend user interface |
-| Vite | Frontend development and build tooling |
-| Docker | Infrastructure setup |
-| k6 | Load and performance testing |
+- Flash-sale waiting room and queue admission
+- Redis-backed queue coordination
+- PostgreSQL inventory management
+- Atomic stock reservation
+- Reservation expiration and stock recovery
+- Idempotent checkout
+- Payment success and failure webhook handling
+- Duplicate webhook protection
+- RabbitMQ asynchronous event processing
+- Catalog and read-model support
+- Order tracking API
+- React-based frontend
+- Automated load and functional test scripts
 
 ## System Architecture
 
-```text
-                 React Frontend
-                       |
-                       v
-                Express REST API
-                       |
-             +---------+---------+
-             |         |         |
-             v         v         v
-        PostgreSQL    Redis    RabbitMQ
-             |         |         |
-             v         v         v
-       Inventory    Virtual   Event Consumer
-       Reservation   Queue    & Notifications
-             |
-             v
-       Reservation
-       Expiry Logic
-```
+Customer → React Frontend → Express API → Flash Sale Queue → Redis
 
-## Flash Sale Workflow
+Inventory API → PostgreSQL → Reservation Management
 
-1. A customer joins the flash sale.
-2. The system checks queue capacity.
-3. Customers are admitted when an active slot becomes available.
-4. An admitted customer requests a stock reservation.
-5. The inventory service performs a transactional stock update.
-6. A reservation is created with a limited validity period.
-7. If the reservation expires, stock is automatically restored.
-8. Queue slots are released and waiting customers are promoted.
-9. Events are processed asynchronously through RabbitMQ.
+Checkout API → Order Management → Payment Webhook
+
+Inventory Events → RabbitMQ → Event Consumer → Read Model and Notifications
+
+## Technology Stack
+
+### Backend
+- Node.js
+- TypeScript
+- Express.js
+
+### Database and Infrastructure
+- PostgreSQL
+- Redis
+- RabbitMQ
+
+### Frontend
+- React
+- Vite
+- JavaScript
+- CSS
 
 ## Project Structure
 
 ```text
-blinkut-flash-sale/
+Blinkut-Flash-Sale/
 │
 ├── Frontend/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── main.jsx
 │   │   └── style.css
-│   ├── index.html
 │   ├── package.json
-│   └── vite.config.js
+│   └── load-test.cjs
 │
 ├── src/
 │   ├── catalog/
@@ -99,77 +87,45 @@ blinkut-flash-sale/
 │   ├── notifications/
 │   ├── payment/
 │   ├── readmodel/
+│   ├── routes/
 │   └── server.ts
 │
 ├── test/
 ├── tests/
-├── docker-compose.yml
+├── load-test.cjs
+├── test-checkout-idempotency.cjs
+├── test-payment-success.cjs
+├── test-payment-failure.cjs
 ├── package.json
 ├── package-lock.json
-├── tsconfig.json
 └── README.md
 ```
 
-## Getting Started
+## Installation
 
-### Prerequisites
-
+Requirements:
 - Node.js and npm
-- Docker Desktop
-- Git
+- PostgreSQL
+- Redis
+- RabbitMQ
 
-### 1. Clone the Repository
+Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/blinkut-flash-sale.git
+git clone https://github.com/Akshayverma10/blinkut-flash-sale.git
 cd blinkut-flash-sale
-```
-
-Replace `YOUR_USERNAME` with your GitHub username.
-
-### 2. Install Backend Dependencies
-
-```bash
 npm install
 ```
 
-### 3. Start Infrastructure
+Configure the required database and service connection settings using a local environment configuration.
+
+Start the backend:
 
 ```bash
-docker compose up -d
+npm start
 ```
 
-This starts the infrastructure services configured in Docker Compose.
-
-### 4. Configure Environment Variables
-
-Create a `.env` file in the project root and configure the required application, PostgreSQL, Redis, and RabbitMQ connection settings.
-
-Use `.env.example` as a reference if available.
-
-**Never commit credentials, secrets, or your `.env` file to GitHub.**
-
-### 5. Start the Backend
-
-```bash
-npm run dev
-```
-
-Backend API:
-
-```text
-http://localhost:3000
-```
-
-Health endpoint:
-
-```text
-http://localhost:3000/health
-```
-
-### 6. Start the Frontend
-
-Open a separate terminal:
+Start the frontend in another terminal:
 
 ```bash
 cd Frontend
@@ -177,67 +133,35 @@ npm install
 npm run dev
 ```
 
-Frontend:
+Open the Vite development URL, normally:
 
-```text
-http://localhost:5173
-```
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/health` | Backend health check |
-| GET | `/metrics` | Application metrics |
-| GET | `/api/alerts` | System alerts |
-| GET | `/api/notifications` | Notifications |
-| GET | `/api/catalog/stores/:storeId/products` | Product catalog |
-| POST | `/api/flashsale/join` | Join flash sale queue |
-| GET | `/api/flashsale/status/:queueToken` | Check queue status |
-| POST | `/api/flashsale/complete/:queueToken` | Complete queue session |
-| GET | `/api/flashsale/stats` | Queue statistics |
-| GET | `/api/readmodel/:storeId/:productId` | Product read model |
+http://localhost:5173/
 
 ## Testing
 
-Run TypeScript validation:
+Run the automated test scripts from the project root:
 
 ```bash
-npx tsc --noEmit
+node load-test.cjs
+node test-checkout-idempotency.cjs
+node test-payment-success.cjs
+node test-payment-failure.cjs
 ```
 
-The repository includes flash sale test files and a load testing setup.
+The flash-sale queue may need to be reset between independent test runs.
 
-## Engineering Concepts Demonstrated
+## Recorded Test Results
 
-- REST API design
-- Queue-based traffic management
-- Concurrency control
-- Inventory consistency
-- Transactional database operations
-- Reservation lifecycle management
-- Event-driven architecture
-- Asynchronous message processing
-- Distributed infrastructure
-- Backend monitoring
-- Performance and load testing
+The recorded local 100-user load test reported:
 
-## Future Improvements
-
-- Authentication and customer identity management
-- Production-grade payment gateway integration
-- Distributed reservation expiry workers
-- Improved observability and tracing
-- Cloud deployment and horizontal scaling
-- Automated CI/CD pipeline
-- Enhanced fault tolerance and recovery mechanisms
-
-## Disclaimer
-
-Blinkut is an educational and portfolio project intended to demonstrate backend architecture and distributed system concepts. It is not a production-ready e-commerce or payment platform.
-
-## Author
-
-**Akshay Verma**
-
-Backend Engineering | Distributed Systems | Full-Stack Development
+- Total queue join attempts: 100
+- Successful queue joins: 100
+- Admitted users: 5
+- Waiting users: 95
+- Reservation requests: 5
+- Successful reservations: 5
+- Unexpected errors: 0
+- Remaining stock: 95 from initial stock of 100
+- Overselling: Not detected
+- Stock consistency: PASS
+- Queue join throughput: Approximately 1.6k
