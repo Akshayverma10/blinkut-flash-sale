@@ -1,11 +1,16 @@
+
 import { Pool } from "pg";
 
+import "dotenv/config";
+
+const databaseUrl = process.env.DATABASE_URL;
+
+if (!databaseUrl) {
+  throw new Error("DATABASE_URL is missing from .env");
+}
+
 export const pool = new Pool({
-  host: "localhost",
-  port: 5432,
-  user: "blinkut",
-  password: "blinkut123",
-  database: "blinkut",
+  connectionString: databaseUrl,
 });
 
 export async function testDatabase() {
@@ -14,5 +19,6 @@ export async function testDatabase() {
     console.log("PostgreSQL Connected:", result.rows[0]);
   } catch (error) {
     console.error("Database Connection Failed:", error);
+    throw error;
   }
 }

@@ -1,10 +1,11 @@
-import express from "express";
 
+import express from "express";
 import {
   joinQueue,
   getQueueStatus,
   completeQueueSession,
-  getQueueStats
+  getQueueStats,
+  resetQueue
 } from "./queue";
 
 const router = express.Router();
@@ -59,9 +60,7 @@ router.get("/status/:queueToken", async (req, res) => {
 
 router.post("/complete/:queueToken", async (req, res) => {
   try {
-    const completed = await completeQueueSession(
-      req.params.queueToken
-    );
+    const completed = await completeQueueSession(req.params.queueToken);
 
     if (!completed) {
       return res.status(404).json({
@@ -89,6 +88,30 @@ router.get("/stats", async (req, res) => {
 
     return res.status(500).json({
       error: "Failed to fetch queue stats"
+    });
+  }
+});
+
+// Demo-only reset. Must be explicitly enabled in environment.
+router.post("/reset", async (_req, res) => {
+  if (process.env.ENABLE_QUEUE_RESET !== "true") {
+    return res.status(403).json({
+      error: "Queue reset is disabled"
+    });
+  }
+
+  try {
+    await resetQueue();
+
+    return res.json({
+      message: "Flash sale queue reset successfully",
+      ...(await getQueueStats())
+    });
+  } catch (error) {
+    console.error("Queue reset error:", error);
+
+    return res.status(500).json({
+      error: "Failed to reset queue"
     });
   }
 });

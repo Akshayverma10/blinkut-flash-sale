@@ -1,0 +1,530 @@
+[
+  {
+    "id": "cf67ed84-5ef9-424f-b53e-e282adf40e5b",
+    "type": "STOCK_RESERVED",
+    "message": "2 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T21:39:58.070Z"
+  },
+  {
+    "id": "5bd9e0f3-fbb0-4864-8202-e6669ab18dba",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:01:48.245Z"
+  },
+  {
+    "id": "3eeebb42-6470-41f5-b922-9a0e0914e7df",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:26.937Z"
+  },
+  {
+    "id": "f2df4e4f-7ca1-4b6b-8dd3-796441c387ff",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:26.996Z"
+  },
+  {
+    "id": "340dd388-0a15-4327-8676-699128091921",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:27.058Z"
+  },
+  {
+    "id": "ebeba016-1739-442b-bf16-45dfd428230b",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:27.112Z"
+  },
+  {
+    "id": "282ef997-878c-45bf-9409-fe6b83ef6266",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:27.149Z"
+  },
+  {
+    "id": "bd562f1f-671c-4e2f-b12c-f768564226c3",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:27.194Z"
+  },
+  {
+    "id": "c3355ae6-5f54-41bd-bd6c-21577fb8b46b",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:27.245Z"
+  },
+  {
+    "id": "7c359d34-65d2-45a7-b353-1bd9695fa696",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:27.288Z"
+  },
+  {
+    "id": "c18c2c4a-984d-432e-80fa-19e8a227c46c",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:27.334Z"
+  },
+  {
+    "id": "c40d7f6e-7ff4-42ea-a88d-2e1209e0ff2b",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:03:27.401Z"
+  },
+  {
+    "id": "304ea9a1-453c-4e72-a9b7-012bc4625121",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-24T22:12:31.982Z"
+  },
+  {
+    "id": "5cfac2cd-fe2e-4063-9428-867fd4b3c186",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-25T04:46:38.255Z"
+  },
+  {
+    "id": "ca9b8928-b4cb-4ba2-b21e-88a595bc12db",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-25T05:01:32.769Z"
+  },
+  {
+    "id": "8239c9b0-7022-4188-a554-e8048c4640c8",
+    "type": "STOCK_RESERVED",
+    "message": "2 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-25T05:05:04.257Z"
+  },
+  {
+    "id": "bd076e31-df0b-4fab-af1f-41cca8d8f85a",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-25T19:53:40.762Z"
+  },
+  {
+    "id": "3a565143-d2c8-47a7-80a2-9330d34059a9",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T11:45:45.067Z"
+  },
+  {
+    "id": "de13cdcf-3140-40f7-a8ed-4b05bd7f34ca",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T18:00:53.911Z"
+  },
+  {
+    "id": "b7de855e-c16d-4fac-bcaf-94de76b99b46",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T18:07:43.000Z"
+  },
+  {
+    "id": "30430f1b-bd4b-4d90-8a7e-42d8b1c835bd",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T18:12:13.528Z"
+  },
+  {
+    "id": "8f4460e5-1bdf-4b42-961b-dc4b38f5259e",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T18:22:26.919Z"
+  },
+  {
+    "id": "f88ab5cb-7b08-408a-b02c-42f0e7fc284b",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T21:02:15.420Z"
+  },
+  {
+    "id": "aac391a0-6d2e-4ef8-8512-7588082ecf73",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T21:08:31.014Z"
+  },
+  {
+    "id": "b9b6af7a-59b4-4b09-9b27-0857fe1e1dd7",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T22:02:41.374Z"
+  },
+  {
+    "id": "a111673c-a7a2-4438-8c52-119a3c22aee1",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T22:14:29.832Z"
+  },
+  {
+    "id": "3903b0d5-23d4-407e-b363-35bc3e729810",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T22:14:38.450Z"
+  },
+  {
+    "id": "84a7bea4-71e9-4641-ad04-d923d1895e53",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P001 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P001",
+    "createdAt": "2026-12-26T22:46:00.664Z"
+  },
+  {
+    "id": "dfe82e3b-0c7c-450b-a4f7-863b42fc0d4d",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P001 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P001",
+    "createdAt": "2026-12-26T22:46:00.679Z"
+  },
+  {
+    "id": "5d52bbd1-7cc1-4ed3-a2db-2ffcaa71f11a",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P001 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P001",
+    "createdAt": "2026-12-26T22:46:00.690Z"
+  },
+  {
+    "id": "79bef773-d5f3-4c10-b393-6f2e0112f013",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T22:53:55.873Z"
+  },
+  {
+    "id": "9a0cd968-dfc4-483f-b218-46629f73e1e7",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T22:53:55.885Z"
+  },
+  {
+    "id": "fe34e72a-4082-4159-9e2b-bf686d97cdb4",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T22:53:55.895Z"
+  },
+  {
+    "id": "6977b07e-2c72-4277-bb74-892c40be6d96",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T22:53:55.910Z"
+  },
+  {
+    "id": "d389c39b-e06e-43c5-b0fe-035a5a29ff49",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T22:53:55.919Z"
+  },
+  {
+    "id": "2a0c9bc2-eacd-4fc6-854a-cbe4638bd51c",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P002 at store S001",
+    "storeId": "S001",
+    "productId": "P002",
+    "createdAt": "2026-12-26T23:03:01.411Z"
+  },
+  {
+    "id": "8c48db16-907e-45ed-9d44-5e85e42be4c5",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:03:24.244Z"
+  },
+  {
+    "id": "3ce9f95b-7bcc-4d5a-b7a0-0ceae32bcdca",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P001 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P001",
+    "createdAt": "2026-12-26T23:03:34.385Z"
+  },
+  {
+    "id": "f1d7d702-46d3-41e9-af8d-2a5a55067976",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:04:55.703Z"
+  },
+  {
+    "id": "7e0c7989-c46d-4e15-9354-4b5827929495",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:14:12.427Z"
+  },
+  {
+    "id": "651a20b6-5431-414d-a816-3224618db07a",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:29:53.848Z"
+  },
+  {
+    "id": "fec0e4bd-aadc-44d1-a7b7-804eb9f0e25d",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:32:00.975Z"
+  },
+  {
+    "id": "6b619635-b5eb-4cd3-a604-186c6cf607e2",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:33:40.628Z"
+  },
+  {
+    "id": "915964ec-5814-41e9-b5aa-e0bf0d6c6c44",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:38:10.028Z"
+  },
+  {
+    "id": "0ab0c803-0a60-4b39-886b-41711a17975a",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:47:51.482Z"
+  },
+  {
+    "id": "78ca9b17-a59b-4435-acb7-143634311308",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:47:51.499Z"
+  },
+  {
+    "id": "fa63b358-9aca-4209-a552-2a60d5704461",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:47:51.513Z"
+  },
+  {
+    "id": "398ad455-3c61-429a-8b45-0f5317fe012f",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:47:51.523Z"
+  },
+  {
+    "id": "f558cb7d-57dc-46b4-8f81-ca25fa209fe9",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:47:51.533Z"
+  },
+  {
+    "id": "0ebece55-3099-4075-8b02-ddeccecf2d07",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:48:30.557Z"
+  },
+  {
+    "id": "add90b15-45ac-44dc-9704-b1fe9d7b6de4",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:48:30.569Z"
+  },
+  {
+    "id": "edef6805-8fe8-4e8a-acf4-8f19fe04a836",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:48:30.587Z"
+  },
+  {
+    "id": "46a109f4-b702-4318-acb8-365ea7f2d709",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:48:30.598Z"
+  },
+  {
+    "id": "695d5236-d254-4863-8e16-d859d07b29df",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-26T23:48:30.607Z"
+  },
+  {
+    "id": "d0ba3437-d082-4187-95a7-e1bbf449185a",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:53:36.486Z"
+  },
+  {
+    "id": "3afdc992-b686-4275-90a9-04e1d3f59018",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:54:02.733Z"
+  },
+  {
+    "id": "7954a7f8-65c2-4add-ac1f-1161a5bd6c68",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:54:22.035Z"
+  },
+  {
+    "id": "4d86e1a4-e86a-4c97-acdf-c85c8c3cbe26",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:58:35.495Z"
+  },
+  {
+    "id": "11fe6a4c-4708-402a-885a-4fbbef0eaeef",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:58:40.534Z"
+  },
+  {
+    "id": "9f04edd9-9547-49b6-b345-2fc5cc882a07",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-26T23:58:52.383Z"
+  },
+  {
+    "id": "cad16f36-a6ce-4f6a-9741-1cf3f105c43c",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P001 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P001",
+    "createdAt": "2026-12-27T00:03:12.507Z"
+  },
+  {
+    "id": "3f8ec989-015e-4a67-8f65-7dd7eab9c203",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P002 at store S001",
+    "storeId": "S001",
+    "productId": "P002",
+    "createdAt": "2026-12-27T00:03:18.631Z"
+  },
+  {
+    "id": "536fe9fc-bbf9-4254-8925-f2947ff83595",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-27T00:03:24.438Z"
+  },
+  {
+    "id": "ac11cd14-4bac-4a54-a55f-bc100abd1d26",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P003 at store S001",
+    "storeId": "S001",
+    "productId": "P003",
+    "createdAt": "2026-12-27T00:04:18.550Z"
+  },
+  {
+    "id": "d43409c4-4d6e-472d-878a-b1c28928b23a",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product P001 at store S001",
+    "storeId": "S001",
+    "productId": "P001",
+    "createdAt": "2026-12-27T00:06:33.600Z"
+  },
+  {
+    "id": "0b12f74a-8b80-47fd-9ccd-98352dd38c8b",
+    "type": "STOCK_RESERVED",
+    "message": "1 units reserved for product LOADTEST-P100 at store S001",
+    "storeId": "S001",
+    "productId": "LOADTEST-P100",
+    "createdAt": "2026-12-27T00:08:20.055Z"
+  }
+]

@@ -1,32 +1,29 @@
+# Dependencies
+node_modules/
+Frontend/node_modules/
+
 # Environment secrets
 .env
 .env.*
 !.env.example
 
-# Dependencies
-node_modules/
-Frontend/node_modules/
-
-# Build files
+# Build output
 dist/
-build/
 Frontend/dist/
-coverage/
+build/
 
 # Logs
 *.log
 npm-debug.log*
 
-# Editor settings
-.vscode/
-.idea/
-
-# OS files
+# OS and editor
 .DS_Store
 Thumbs.db
+.vscode/
 
-# Local runtime data
-notifications.json
+# Generated test and runtime data
 outbox.json
 processed-events.json
-stock-read-model.json
+
+# Coverage
+coverage/

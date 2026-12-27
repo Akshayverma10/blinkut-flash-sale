@@ -8,9 +8,14 @@ import { rateLimit } from "express-rate-limit";
 
 import catalogRouter from "./catalog/catalog";
 import inventoryRouter from "./inventory/inventory";
-import checkoutRouter from "./checkout/checkout";
 import paymentRouter from "./payment/payment";
 import flashsaleRouter from "./flashsale/flashsaleRoutes";
+
+import evalRouter from "./routes/eval";
+import productRouter from "./routes/product";
+import ordersRouter from "./routes/orders";
+import apiCheckoutRouter from "./routes/checkout";
+import apiPaymentRouter from "./routes/payment";
 
 import {
   connectRabbitMQ,
@@ -36,7 +41,15 @@ let totalRequests = 0;
 let serverErrors = 0;
 
 app.use(cors());
-app.use(express.json());
+
+app.use(
+  express.json({
+    verify: (req, res, buf) => {
+      (req as express.Request & { rawBody?: string }).rawBody =
+        buf.toString("utf8");
+    }
+  })
+);
 
 // Request monitoring
 app.use((req, res, next) => {
@@ -51,10 +64,10 @@ app.use((req, res, next) => {
   next();
 });
 
-// Global Rate Limiting
+// Global rate limiting
 const flashSaleLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 100,
+  max: 1000,
   message: {
     error: "Too many requests. Please try again later."
   },
@@ -64,10 +77,10 @@ const flashSaleLimiter = rateLimit({
 
 app.use(flashSaleLimiter);
 
-// Inventory Reservation Rate Limiting
+// Inventory reservation rate limiting
 const reservationLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 10,
+  max: 100,
   message: {
     error: "Too many reservation requests. Please try again later."
   },
@@ -103,7 +116,7 @@ app.get("/metrics", (req, res) => {
   });
 });
 
-// AI Ops Alerts API
+// AI Ops alerts API
 app.get("/api/alerts", (req, res) => {
   checkSystemAlerts();
 
@@ -113,7 +126,7 @@ app.get("/api/alerts", (req, res) => {
   });
 });
 
-// Stock Read Model API
+// Stock read model API
 app.get("/api/readmodel/:storeId/:productId", (req, res) => {
   const { storeId, productId } = req.params;
 
@@ -144,14 +157,22 @@ app.use(
   reservationLimiter
 );
 
-// Service Routes
+// Existing service routes
 app.use("/api/catalog", catalogRouter);
 app.use("/api/inventory", inventoryRouter);
-app.use("/api/checkout", checkoutRouter);
-app.use("/api/payments", paymentRouter);
-
-// Flash Sale Queue Routes
+// app.use("/api/payments", paymentRouter);
 app.use("/api/flashsale", flashsaleRouter);
+
+// Evaluation and catalog APIs
+app.use("/api/eval", evalRouter);
+app.use("/api", productRouter);
+
+// Competition checkout and order APIs
+app.use("/api/checkout", apiCheckoutRouter);
+app.use("/api/orders", ordersRouter);
+
+// Payment webhook API
+app.use("/api/payments", apiPaymentRouter);
 
 const PORT = Number(process.env.PORT || 3000);
 

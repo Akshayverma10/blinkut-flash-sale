@@ -17,7 +17,6 @@ const ADMITTED_KEY = "blinkut:flashsale:admitted";
 const CUSTOMER_KEY = "blinkut:flashsale:customers";
 const ENTRIES_KEY = "blinkut:flashsale:entries";
 
-// Atomic customer join, duplicate prevention and admission.
 const JOIN_SCRIPT = `
 local customerId = ARGV[1]
 local queueToken = ARGV[2]
@@ -68,11 +67,9 @@ local activeCount = redis.call("HLEN", KEYS[2])
 if activeCount < maxActive then
     entry.status = "ADMITTED"
     entry.position = 0
-
     redis.call("HSET", KEYS[2], queueToken, cjson.encode(entry))
 else
     redis.call("RPUSH", KEYS[1], cjson.encode(entry))
-
     entry.position = redis.call("LLEN", KEYS[1])
 end
 
@@ -82,10 +79,8 @@ redis.call("HSET", KEYS[4], queueToken, cjson.encode(entry))
 return cjson.encode(entry)
 `;
 
-// Atomic completion and promotion of the next waiting customer.
 const COMPLETE_SCRIPT = `
 local queueToken = ARGV[1]
-
 local customer = redis.call("HGET", KEYS[2], queueToken)
 
 if not customer then
@@ -99,28 +94,15 @@ redis.call("HDEL", KEYS[3], completedEntry.customerId)
 redis.call("HDEL", KEYS[4], queueToken)
 
 local waiting = redis.call("LPOP", KEYS[1])
-
 local promoted = nil
 
 if waiting then
     promoted = cjson.decode(waiting)
-
     promoted.status = "ADMITTED"
     promoted.position = 0
 
-    redis.call(
-        "HSET",
-        KEYS[2],
-        promoted.queueToken,
-        cjson.encode(promoted)
-    )
-
-    redis.call(
-        "HSET",
-        KEYS[4],
-        promoted.queueToken,
-        cjson.encode(promoted)
-    )
+    redis.call("HSET", KEYS[2], promoted.queueToken, cjson.encode(promoted))
+    redis.call("HSET", KEYS[4], promoted.queueToken, cjson.encode(promoted))
 end
 
 return cjson.encode({
@@ -129,19 +111,20 @@ return cjson.encode({
 })
 `;
 
-export async function joinQueue(
-  customerId: string
-): Promise<QueueEntry> {
+const RESET_SCRIPT = `
+redis.call("DEL", KEYS[1])
+redis.call("DEL", KEYS[2])
+redis.call("DEL", KEYS[3])
+redis.call("DEL", KEYS[4])
+return 1
+`;
+
+export async function joinQueue(customerId: string): Promise<QueueEntry> {
   const queueToken = randomUUID();
   const joinedAt = new Date().toISOString();
 
   const result = await redisClient.eval(JOIN_SCRIPT, {
-    keys: [
-      WAITING_QUEUE_KEY,
-      ADMITTED_KEY,
-      CUSTOMER_KEY,
-      ENTRIES_KEY
-    ],
+    keys: [WAITING_QUEUE_KEY, ADMITTED_KEY, CUSTOMER_KEY, ENTRIES_KEY],
     arguments: [
       customerId,
       queueToken,
@@ -156,19 +139,13 @@ export async function joinQueue(
 export async function getQueueStatus(
   queueToken: string
 ): Promise<QueueEntry | null> {
-  const admitted = await redisClient.hGet(
-    ADMITTED_KEY,
-    queueToken
-  );
+  const admitted = await redisClient.hGet(ADMITTED_KEY, queueToken);
 
   if (admitted) {
     return JSON.parse(admitted) as QueueEntry;
   }
 
-  const entry = await redisClient.hGet(
-    ENTRIES_KEY,
-    queueToken
-  );
+  const entry = await redisClient.hGet(ENTRIES_KEY, queueToken);
 
   if (!entry) {
     return null;
@@ -176,15 +153,10 @@ export async function getQueueStatus(
 
   const customer = JSON.parse(entry) as QueueEntry;
 
-  const waiting = await redisClient.lRange(
-    WAITING_QUEUE_KEY,
-    0,
-    -1
-  );
+  const waiting = await redisClient.lRange(WAITING_QUEUE_KEY, 0, -1);
 
   const index = waiting.findIndex((item) => {
     const parsed = JSON.parse(item);
-
     return parsed.queueToken === queueToken;
   });
 
@@ -203,12 +175,7 @@ export async function completeQueueSession(
   queueToken: string
 ): Promise<boolean> {
   const result = await redisClient.eval(COMPLETE_SCRIPT, {
-    keys: [
-      WAITING_QUEUE_KEY,
-      ADMITTED_KEY,
-      CUSTOMER_KEY,
-      ENTRIES_KEY
-    ],
+    keys: [WAITING_QUEUE_KEY, ADMITTED_KEY, CUSTOMER_KEY, ENTRIES_KEY],
     arguments: [queueToken]
   });
 
@@ -225,8 +192,16 @@ export async function completeQueueSession(
   }
 
   console.log("Flash sale session completed");
-
   return true;
+}
+
+export async function resetQueue(): Promise<void> {
+  await redisClient.eval(RESET_SCRIPT, {
+    keys: [WAITING_QUEUE_KEY, ADMITTED_KEY, CUSTOMER_KEY, ENTRIES_KEY],
+    arguments: []
+  });
+
+  console.log("Flash sale queue reset");
 }
 
 export async function getQueueStats() {
